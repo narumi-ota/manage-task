@@ -35,7 +35,7 @@ export default async function TaskDetail({
         </div>
         <div>
           <dt className="font-medium text-slate-500">カテゴリー</dt>
-          <dd className="mt-1 text-slate-900">{task.categoryId}</dd>
+          <dd className="mt-1 text-slate-900">{task.categoryName || '-'}</dd>
         </div>
         <div>
           <dt className="font-medium text-slate-500">担当者</dt>

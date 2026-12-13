@@ -104,7 +104,13 @@ export async function getTasks(assigneeId: number) {
 
 export async function getTaskDetail(id: number) {
   const taskRepository = await getRepository(Task);
-  const task = await taskRepository.findOneBy({ id });
+  const task = await taskRepository.findOne({
+    where: { id },
+    relations: {
+      category: true,
+      assignee: true,
+    },
+  });
 
   return {
     id: task?.id,
@@ -114,6 +120,7 @@ export async function getTaskDetail(id: number) {
     isImportant: task?.isImportant,
     isUrgent: task?.isUrgent,
     categoryId: task?.categoryId,
+    categoryName: task?.category?.name ?? '',
     assigneeId: task?.assigneeId,
     assigneeName: task?.assignee?.userName ?? '',
   };
